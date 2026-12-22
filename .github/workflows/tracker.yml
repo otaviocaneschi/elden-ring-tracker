@@ -1,0 +1,38 @@
+name: Elden Ring Steam -> Discord Tracker
+
+on:
+  schedule:
+    # Roda automaticamente a cada 15 minutos, 24h por dia
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Elden Ring Tracker
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python tracker.py
+
+      - name: Save updated state.json (only if changed)
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "Arauto da Mesa-Redonda"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "chore: update Elden Ring progress"
+            git push
+          fi

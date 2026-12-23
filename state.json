@@ -4,8 +4,9 @@
   "players": {
     "76561199066047700": {
       "name": "Tavinho",
-      "hours": 9.4,
+      "hours": 10.8,
       "unlocked": [
+        "ACH04",
         "ACH25",
         "ACH34",
         "ACH39"
@@ -13,7 +14,7 @@
     },
     "76561198217805089": {
       "name": "Dimi",
-      "hours": 825.4,
+      "hours": 826.9,
       "unlocked": [
         "ACH00",
         "ACH01",
